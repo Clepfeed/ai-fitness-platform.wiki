@@ -1,4 +1,4 @@
-# 📦 Воспроизводимость, артефакты и источники
+# Воспроизводимость, артефакты и источники
 
 ![Seed](https://img.shields.io/badge/RANDOM__SEED-42-6C5CE7?style=flat-square)
 ![Repo](https://img.shields.io/badge/репозиторий-ai--fitness--platform-181717?style=flat-square&logo=github)

@@ -1,4 +1,4 @@
-# 🧪 Тестирование и CI
+# Тестирование и CI
 
 ![Tests](https://img.shields.io/badge/автотесты-249%20(191%20%2B%2037%20%2B%2015%20%2B%206)-00B894?style=flat-square)
 ![Coverage](https://img.shields.io/badge/покрытие-89%25%20backend%20·%2062%25%20frontend-0984E3?style=flat-square)

@@ -1,4 +1,4 @@
-# 🏗️ Архитектура и модель данных (итоговое состояние)
+# Архитектура и модель данных (итоговое состояние)
 
 ![Backend](https://img.shields.io/badge/backend-FastAPI%20·%20SQLAlchemy%202%20·%20Alembic-009688?style=flat-square)
 ![DB](https://img.shields.io/badge/БД-PostgreSQL%2017%20·%2014%20таблиц-4169E1?style=flat-square)
