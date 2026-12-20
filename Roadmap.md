@@ -30,7 +30,7 @@
 
 | Аспект | 2025 · Прототип | 2026 · SaaS | 2026 · + NLP-модуль | Портфолио-релиз |
 | --- | --- | --- | --- | --- |
-| **Интерфейс** | Streamlit | Next.js 16 + React 19, админка react-admin | + выбор `preferred_patterns`, бейджи паттернов и уверенности, редактор паттернов | Плейсхолдеры скриншотов, `docs/` |
+| **Интерфейс** | Streamlit | Next.js 16 + React 19, админка react-admin | + выбор `preferred_patterns`, бейджи паттернов и уверенности, редактор паттернов | Реальные UI-скриншоты, `docs/` |
 | **Бэкенд** | Монолит в Streamlit | FastAPI REST (`/api/users`, `/api/workouts`, `/api/admin`) | + `/api/exercises`, `MovementPatternClassifier` в `lifespan`, pattern-aware `TemplateEngine` | + 191 pytest, CI |
 | **Данные** | CSV, 2 918 записей | PostgreSQL 17, JSONB `features`, 2 909 упражнений | + `desc_source`, таблица `exercise_movement_patterns` (14 таблиц), Alembic | Репозиторий сплитов и лёгких артефактов |
 | **ML-ядро** | k-NN / взвешенное косинусное сходство + эвристики | Перенесено **без изменения алгоритмов**; параметры — в БД | + multi-label классификатор 14 паттернов (`TF-IDF + LogReg`, 2.24 МиБ) | Артефакт в `backend/ml_models/` |
