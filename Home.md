@@ -90,7 +90,7 @@ flowchart LR
 | **Период** | 2025 → декабрь 2026 |
 | **Стек** | Python 3.11 · FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL 17 · Next.js 16 · React 19 · TypeScript · react-admin · scikit-learn · LightGBM · PyTorch · Transformers · ONNX Runtime · pytest · Vitest · Playwright |
 | **Репозиторий** | [github.com/Clepfeed/ai-fitness-platform](https://github.com/Clepfeed/ai-fitness-platform) |
-| **Лицензия** | MIT · Copyright © 2026 Alexey Shamyna |
+| **Лицензия** | AGPL-3.0 · Copyright © 2026 Alexey Shamyna |
 
 ---
 

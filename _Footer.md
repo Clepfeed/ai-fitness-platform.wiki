@@ -1,1 +1,1 @@
-**AI Fitness Platform** · Шамына Алексей Артёмович · БГУ, ФПМИ, кафедра технологий программирования · 2025–2026 · [MIT License](https://github.com/Clepfeed/ai-fitness-platform/blob/main/LICENSE) · [Репозиторий](https://github.com/Clepfeed/ai-fitness-platform)
+**AI Fitness Platform** · Шамына Алексей Артёмович · БГУ, ФПМИ, кафедра технологий программирования · 2025–2026 · [GNU AGPL-3.0 License](https://github.com/Clepfeed/ai-fitness-platform/blob/main/LICENSE) · [Репозиторий](https://github.com/Clepfeed/ai-fitness-platform)

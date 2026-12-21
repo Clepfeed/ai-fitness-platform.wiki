@@ -2,7 +2,7 @@
 
 ![Seed](https://img.shields.io/badge/RANDOM__SEED-42-6C5CE7?style=flat-square)
 ![Repo](https://img.shields.io/badge/репозиторий-ai--fitness--platform-181717?style=flat-square&logo=github)
-![License](https://img.shields.io/badge/license-MIT-00B894?style=flat-square)
+![License](https://img.shields.io/badge/license-AGPL--3.0-00B894?style=flat-square)
 
 > Как поднять проект с нуля, проверить ожидаемое состояние БД, воспроизвести исследовательский пайплайн и где лежат исходные материалы курсовых работ.
 
@@ -156,7 +156,7 @@ ai-fitness-platform/
 ├── scripts/check_repo.py
 ├── .github/workflows/        # backend-ci, frontend-ci, repo-checks, e2e
 ├── start_site.ps1/.bat
-├── LICENSE                   # MIT © 2026 Alexey Shamyna
+├── LICENSE                   # GNU AGPL-3.0 © 2026 Alexey Shamyna
 └── README.md
 ```
 
@@ -226,5 +226,5 @@ ai-fitness-platform/
 
 - **Автор:** Шамына Алексей Артёмович (Alexey Shamyna), БГУ, ФПМИ, кафедра технологий программирования.
 - **Научные руководители:** ст. преподаватель Д. Ю. Кваша (2025, 2026), ст. преподаватель Т. А. Зенько (курсовая работа 4 курса, 2026).
-- **Лицензия:** [MIT License](https://github.com/Clepfeed/ai-fitness-platform/blob/main/LICENSE), Copyright © 2026 Alexey Shamyna.
+- **Лицензия:** [GNU Affero General Public License v3.0 (AGPL-3.0)](https://github.com/Clepfeed/ai-fitness-platform/blob/main/LICENSE), Copyright © 2026 Alexey Shamyna. Исходный код свободно доступен для тестирования, изучения, модификации и PR при условии распространения производных работ под AGPL-3.0 и предоставления полного соответствующего исходного кода, в том числе при сетевом взаимодействии (Раздел 13). Коммерческое или закрытое использование вне условий AGPL-3.0 без отдельного разрешения автора запрещено.
 - **Статус рабочего репозитория:** курсовая сдана, тег `coursework-final-2026-12`; следующий этап — написание диплома.
