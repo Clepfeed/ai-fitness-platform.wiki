@@ -7,7 +7,7 @@
 
 > Итоговая архитектура портфолио-релиза: как устроены клиенты, REST API, ML-инференс и хранение данных после трёх этапов развития.
 
-![Интеграционная архитектура](images/fig_integration_architecture.png)
+![Интеграционная архитектура](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_integration_architecture.png)
 
 *Высокоуровневая интеграция: Next.js-клиент, react-admin, FastAPI, PostgreSQL и in-process классификатор паттернов движения.*
 
@@ -61,7 +61,7 @@ backend/
 
 ## 3. Модель данных
 
-![ER-модель данных](images/fig_er_data_model.png)
+![ER-модель данных](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_er_data_model.png)
 
 *Целевая ER-модель: пользователь и профиль, тренировки, упражнения, конфигурация Low-Code.*
 
@@ -117,7 +117,7 @@ sequenceDiagram
     TE->>TE: растяжка: Type=Stretching или mobility_stretch
     TE-->>API: plan + cooldown
     API->>H: атомарное сохранение истории и позиций
-    API-->>U: plan[] с паттернами, confidence, is_verified; cooldown[]
+    API-->>U: plan[] с паттернами, confidence, is_verified · cooldown[]
 ```
 
 ---
@@ -128,7 +128,7 @@ sequenceDiagram
 - **Загрузка:** один раз на процесс в `lifespan` через `init_classifier()` + `warmup()`; результат в `app.state.movement_classifier`.
 - **Вход:** `"{Title}. {desc_effective}"` или `"{Title}"`; выход — список `(pattern, confidence)`, `is_verified=false`, `model_version="tfidf_logreg_v1"`.
 - **Совместимость:** артефакт `baseline_tfidf.native.joblib` проверен на идентичность вероятностей (Δ = 0.0) на всех 2 909 упражнениях при переходе scikit-learn 1.5.2 → 1.9.1.
-- **Почему не LLM/ONNX:** `TF-IDF + LogReg` имеет лучший composite (0.8310), p50 ≈ 4 мс и 2.24 МиБ; крупные веса (`model.onnx` 115 МБ, `*.pt`) не входят в репозиторий и не нужны для запуска приложения.
+- **Почему не LLM/ONNX:** `TF-IDF + LogReg` имеет лучший composite (0.8310), p50 ≈ 4 мс и 2.24 МиБ; крупные веса (`model.onnx` ~115.2 МиБ, `*.pt`) не входят в репозиторий и не нужны для запуска приложения.
 
 ---
 

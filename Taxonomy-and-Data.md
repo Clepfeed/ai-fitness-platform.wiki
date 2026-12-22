@@ -29,7 +29,7 @@
 | 13 | `mobility_stretch` | Мобильность / растяжка | общая | Развитие гибкости, подвижности суставов, самомассаж (Hamstring Stretch, Foam Roll, Shoulder Dislocate) |
 | 14 | `local_isolation` | Локальная изоляция | общая | Односуставная работа локальной группы (Curl, Triceps Pushdown, Lateral Raise, Calf Raise, Shrug) |
 
-![Функциональные группы таксономии](images/table_target_taxonomy.png)
+![Функциональные группы таксономии](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/table_target_taxonomy.png)
 
 *Функциональные группы таксономии: нижняя часть тела, верхняя часть тела, кор и перемещение, специальные метки.*
 
@@ -82,7 +82,7 @@
 
 ### Почему исходные метаданные нельзя использовать как эталон
 
-![Проблемы метаданных исходного датасета](images/table_metadata_problems.png)
+![Проблемы метаданных исходного датасета](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/table_metadata_problems.png)
 
 *Четыре проблемы исходного датасета: нет описаний, смещение `Is_Compound`, шум метаданных, ограниченность исходной таксономии.*
 
@@ -167,7 +167,7 @@ flowchart TD
 | `mobility_stretch` | 12 | 19 | 174 | **205** | 7.05 |
 | `local_isolation` | 24 | 53 | 498 | **575** | 19.77 |
 
-![Распределение 14 меток паттернов по выборкам](images/fig_label_distribution_by_split.png)
+![Распределение 14 меток паттернов по выборкам](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_label_distribution_by_split.png)
 
 *Распределение 14 паттернов по `gold_dev`, `gold_test` и `silver_labeled`.*
 

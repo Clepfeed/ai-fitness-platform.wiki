@@ -69,11 +69,11 @@ pnpm dev
 ## 2. Тесты и проверки
 
 ```bash
-# Backend: 191 pytest, гейт покрытия 80%
+# Backend: 194 pytest, гейт покрытия 80%
 cd backend
 pytest -q --cov=app --cov-branch --cov-report=term-missing
 
-# Frontend: 37 Vitest (гейт 60%), lint, production build
+# Frontend: 40 Vitest (гейт 60%), lint, production build
 cd ../frontend
 pnpm lint
 pnpm test:coverage
@@ -178,7 +178,7 @@ ai-fitness-platform/
 
 | Категория | Примеры / причина |
 | --- | --- |
-| Крупные веса (> 50 МБ / лимиты GitHub) | `model.onnx` (~115 МБ), `best_model.pt` (~115 МБ) |
+| Крупные веса (> 50 МБ / лимиты GitHub) | `model.onnx` (~115.2 МиБ), `best_model.pt` (~115 МБ) |
 | Сырые research-кэши | `hf_cache/`, кэши обогащения, LLM-батчи входов/выходов, кэши эмбеддингов |
 | Сырые предсказания и дубли neural-экспериментов | `predictions/`, `stage4_neural_outputs/` |
 | Дампы и бэкапы локальной БД | `*.dump`, `*.bak` — могут содержать персональные данные и хеши паролей |

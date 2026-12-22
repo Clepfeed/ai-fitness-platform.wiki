@@ -21,7 +21,7 @@
 | **6 декабря 2026** | Этап 4 — сравнительное исследование моделей | 20 конфигураций, абляция, bootstrap-интервалы, задержки, per-class метрики, анализ ошибок, Colab T4, слепой бенчмарк DeepSeek |
 | **7 декабря 2026** | Этап 5 — симуляция интеграции | 600 профильных анкет × 3 режима генератора = 1 800 планов |
 | **10 декабря 2026** | Production-интеграция (Stage 5) | Миграция Alembic, `MovementPatternClassifier` в `lifespan`, балансировка `TemplateEngine`, паттерны в Next.js и react-admin, composite API-бенчмарк |
-| **13 декабря 2026** | Тесты, CI, E2E, документация, дамп PostgreSQL | Backend 191 тест, frontend 37 тестов, 6 E2E-сценариев, 4 CI-workflow, тег `coursework-final-2026-12` |
+| **13 декабря 2026** | Тесты, CI, E2E, документация, дамп PostgreSQL | Backend 191 тест (→ 194 после фиксов 21.12), frontend 37 тестов (→ 40), 6 E2E-сценариев, 4 CI-workflow, тег `coursework-final-2026-12` |
 | **18 декабря 2026** | Публичный портфолио-релиз | Единый монорепозиторий `Clepfeed/ai-fitness-platform` (backend, frontend, e2e, research, docs) |
 
 ---
@@ -31,12 +31,12 @@
 | Аспект | 2025 · Прототип | 2026 · SaaS | 2026 · + NLP-модуль | Портфолио-релиз |
 | --- | --- | --- | --- | --- |
 | **Интерфейс** | Streamlit | Next.js 16 + React 19, админка react-admin | + выбор `preferred_patterns`, бейджи паттернов и уверенности, редактор паттернов | Реальные UI-скриншоты, `docs/` |
-| **Бэкенд** | Монолит в Streamlit | FastAPI REST (`/api/users`, `/api/workouts`, `/api/admin`) | + `/api/exercises`, `MovementPatternClassifier` в `lifespan`, pattern-aware `TemplateEngine` | + 191 pytest, CI |
+| **Бэкенд** | Монолит в Streamlit | FastAPI REST (`/api/users`, `/api/workouts`, `/api/admin`) | + `/api/exercises`, `MovementPatternClassifier` в `lifespan`, pattern-aware `TemplateEngine` | + 194 pytest, CI |
 | **Данные** | CSV, 2 918 записей | PostgreSQL 17, JSONB `features`, 2 909 упражнений | + `desc_source`, таблица `exercise_movement_patterns` (14 таблиц), Alembic | Репозиторий сплитов и лёгких артефактов |
 | **ML-ядро** | k-NN / взвешенное косинусное сходство + эвристики | Перенесено **без изменения алгоритмов**; параметры — в БД | + multi-label классификатор 14 паттернов (`TF-IDF + LogReg`, 2.24 МиБ) | Артефакт в `backend/ml_models/` |
 | **Пользователи** | Сессия Streamlit, без аккаунтов | JWT, роли `user`/`admin`, история тренировок, отзывы | + ручная верификация паттернов администратором (`is_verified`) | Защищённые админ-маршруты, проверка владения отзывом |
 | **Конфигурация** | Веса, травмы и слова сложности захардкожены | Справочники в БД и GUI react-admin, применяются со следующего запроса | + пороги `t_k` в `baseline_tfidf_meta.json`, артефакт `tfidf_logreg_v1` | `.env`-конфигурация, CORS из окружения |
-| **Тестирование** | Ручные функциональные сценарии | Сценарий админки и сравнительный анализ архитектур | 13 pytest (8 unit + 5 integration), live demo 8, замеры задержек, 600 анкет | 191 backend · 37 frontend · 15 research · 6 E2E + 4 CI |
+| **Тестирование** | Ручные функциональные сценарии | Сценарий админки и сравнительный анализ архитектур | 13 pytest (8 unit + 5 integration), live demo 8, замеры задержек, 600 анкет | 194 backend · 40 frontend · 15 research · 6 E2E + 4 CI |
 
 ---
 

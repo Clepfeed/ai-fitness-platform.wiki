@@ -6,7 +6,7 @@
 
 > Как исследовательская модель `tfidf_logreg_v1` превратилась в работающую часть продукта: миграция БД, загрузка в `lifespan`, балансировка генератора, интерфейс пользователя и админки, замеры задержек, live demo и масштабная проверка на 1 800 планах.
 
-![Архитектура интеграции модуля классификации](images/fig_integration_architecture.png)
+![Архитектура интеграции модуля классификации](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_integration_architecture.png)
 
 *Архитектура встраивания модуля классификации паттернов движения в систему (Next.js, react-admin, FastAPI, PostgreSQL).*
 
@@ -129,22 +129,22 @@ def _pattern_score(self, row, context: dict, preferred: Sequence[str]) -> float:
 
 | Генератор тренировок | Каталог упражнений в админке |
 | --- | --- |
-| ![Генератор тренировок](images/ui_generator.png) | ![Каталог упражнений в админке](images/ui_admin.png) |
+| ![Генератор тренировок](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_generator.png) | ![Каталог упражнений в админке](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_admin.png) |
 | `ui_generator.png` — настройка профиля, предпочтительные паттерны и план с бейджами уверенности | `ui_admin.png` — каталог, отфильтрованный по паттерну «Горизонтальная тяга» |
 
 | Профиль и история тренировок | Редактор паттернов (`PatternEditor`) |
 | --- | --- |
-| ![Профиль и история тренировок](images/ui_profile.png) | ![Редактор паттернов](images/ui_admin_editor.png) |
+| ![Профиль и история тренировок](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_profile.png) | ![Редактор паттернов](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_admin_editor.png) |
 | `ui_profile.png` — история с раскрывающимся планом и пропущенными упражнениями | `ui_admin_editor.png` — добавление/удаление паттернов, ручное подтверждение и пересчёт моделью |
 
 | Вход в аккаунт | Слова сложности (динамическая конфигурация) |
 | --- | --- |
-| ![Вход в аккаунт](images/ui_login.png) | ![Слова сложности](images/ui_admin_difficulty.png) |
+| ![Вход в аккаунт](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_login.png) | ![Слова сложности](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_admin_difficulty.png) |
 | `ui_login.png` — форма JWT-авторизации (регистрация: `ui_register.png`) | `ui_admin_difficulty.png` — маркеры сложности и штрафные модификаторы |
 
 **Полный план тренировки и заминка:**
 
-![План тренировки и заминка](images/ui_generator_plan.png)
+![План тренировки и заминка](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_generator_plan.png)
 
 *`ui_generator_plan.png` — все упражнения плана с паттернами и уверенностью модели, кнопки «Заменить (Скип)» и оценки 1–10, блок заминки.*
 
@@ -219,7 +219,7 @@ def _pattern_score(self, row, context: dict, preferred: Sequence[str]) -> float:
 
 Все **1 800 генераций успешны** (100% заполнение слотов и покрытие целевых мышц, **0 нарушений `SafetyFilter`**) во всех трёх режимах.
 
-![Сводка по трём режимам генератора](images/table_generator_modes.png)
+![Сводка по трём режимам генератора](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/table_generator_modes.png)
 
 ### Парные сравнения (bootstrap 95% ДИ, 1 000 итераций, 600 пар)
 

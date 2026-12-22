@@ -99,7 +99,7 @@ flowchart TD
 
 Итоговая ER-модель (включая таблицу паттернов, добавленную на этапе 3) приведена на странице [Архитектура и модель данных](Architecture):
 
-![ER-модель данных](images/fig_er_data_model.png)
+![ER-модель данных](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_er_data_model.png)
 
 ---
 
@@ -117,7 +117,7 @@ flowchart TD
 
 | Слова сложности | Веса алгоритма |
 | --- | --- |
-| ![Слова сложности в react-admin](images/ui_admin_difficulty.png) | ![Веса алгоритма в react-admin](images/ui_admin_settings.png) |
+| ![Слова сложности в react-admin](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_admin_difficulty.png) | ![Веса алгоритма в react-admin](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ui_admin_settings.png) |
 | Маркеры сложности (`one arm`, `weighted`, `plyo`, `clapping`, …) и штрафные модификаторы | Наборы весов `weight_body` / `weight_equip` / `weight_level` с флагом активности |
 
 ---

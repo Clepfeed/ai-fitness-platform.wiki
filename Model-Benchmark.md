@@ -75,7 +75,7 @@ $$
 
 ## 4. Полная таблица: 20 конфигураций на `gold_test`
 
-| Группа | Модель и конфигурация | dev Macro-F1 | test Macro-F1 | Micro-F1 | Example-F1 | Jaccard | Subset Acc | Hamming | Latency (single), мс | Артефакт, МБ |
+| Группа | Модель и конфигурация | dev Macro-F1 | test Macro-F1 | Micro-F1 | Example-F1 | Jaccard | Subset Acc | Hamming | Latency (single), мс | Артефакт, МиБ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Разреженные | **TF-IDF + LogReg (Enriched Text-only)** | **0.9232** | **0.8727** | **0.8746** | **0.8811** | 0.8421 | 0.7100 | 0.0274 | 4.4620 | 2.2378 |
 | Разреженные | TF-IDF + LogReg (Raw Text-only) | 0.9109 | 0.8429 | 0.8584 | 0.8610 | 0.8318 | 0.7367 | 0.0298 | 4.2057 | 2.0093 |
@@ -100,11 +100,11 @@ $$
 
 *Latency single — средний замер одиночного запроса на CPU в общем прогоне (как в таблице 2.2 работы). Выделенный бенчмарк batch=1 после 20 прогревочных вызовов и 300 замеров даёт квантили p50/p95/p99 — см. раздел 6.*
 
-![Основные модели: качество и composite](images/model_comparison_f1_composite_main.png)
+![Основные модели: качество и composite](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/model_comparison_f1_composite_main.png)
 
 *Качество (Macro-F1, Micro-F1) и composite-оценка основных кандидатов на `gold_test` (N=300); зелёным выделен production-выбор.*
 
-![Сравнение семейств моделей](images/fig_2_3_model_family_comparison.png)
+![Сравнение семейств моделей](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_2_3_model_family_comparison.png)
 
 *Сравнение семейств моделей по метрикам на `gold_test`.*
 
@@ -128,13 +128,13 @@ $$
 | **Enriched (Text-only)** | **0.9232** | **0.8727** | **0.8746** | **0.8811** | 0.7100 | **0.0274** | **0.9461** | **0.9478** |
 | Enriched (Text+Meta) | 0.8683 | 0.8206 | 0.8268 | 0.8312 | 0.6433 | 0.0369 | 0.9260 | 0.9259 |
 
-![Абляция: обогащение описаний и метаданные](images/ablation_raw_vs_enriched.png)
+![Абляция: обогащение описаний и метаданные](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/ablation_raw_vs_enriched.png)
 
 *Слева — вклад обогащения описаний и метаданных для TF-IDF + LogReg; справа — вклад метаданных для BERT-small (Уровень 2Б).*
 
 **Два важных вывода:**
 1. **Обогащение описаний полезно.** В режиме Text-only Macro-F1 вырос на **+0.0298** (0.8429 → 0.8727), mAP — на **+0.0405**. На срезах `gold_test` качество на записях с исходным описанием (`has_desc=True`, 150 строк) — **Macro-F1 0.8910**, на изначально пустых (`has_desc=False`, 150 строк) — **0.8611**. Резервное правило «минимум одна метка» сработало на **14 из 300** тестовых строк и подняло Example-F1 с 0.8588 до 0.8811.
-2. **Метаданные вредят разреженной модели.** Добавление `Type`/`BodyPart`/`Equipment`/`Is_Compound` к TF-IDF в среднем снижает Macro-F1 на **−0.0377** и Example-F1 на **−0.0296**: разреженные индикаторы шумных полей провоцируют переобучение линейного классификатора на ложных корреляциях. В плотных моделях (`bge-small + MLP` +0.0147, `BERT-small` +0.0272) метаданные, наоборот, дают небольшой прирост, так как объединяются в единое векторное пространство.
+2. **Метаданные вредят разреженной модели.** Добавление `Type`/`BodyPart`/`Equipment`/`Is_Compound` к TF-IDF в среднем снижает Macro-F1 на **0.0377** и Example-F1 на **0.0296**: разреженные индикаторы шумных полей провоцируют переобучение линейного классификатора на ложных корреляциях. В плотных моделях (`bge-small + MLP` +0.0147, `BERT-small` +0.0272) метаданные, наоборот, дают небольшой прирост, так как объединяются в единое векторное пространство.
 
 ---
 
@@ -235,12 +235,12 @@ $$
 | Colab T4: BERT-small (Enriched Text-only) | 0.7511 | 0.6712 | 0.6913 | 0.7013 | 0.4800 | 0.0636 |
 | Colab T4: BERT-small (Enriched Text+Meta) | 0.7396 | 0.7007 | 0.7094 | 0.7323 | 0.4833 | 0.0605 |
 
-![Кривые обучения трансформеров в Google Colab T4](images/fig_2_2_colab_training_curves.png)
+![Кривые обучения трансформеров в Google Colab T4](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/fig_2_2_colab_training_curves.png)
 
 *Динамика функции потерь и dev Macro-F1 при дообучении трансформеров в Google Colab T4.*
 
 - **Почему Colab-модели вне composite:** у `DistilBERT` нет ONNX-артефакта и CPU-замера задержки (исходный сбой на fused-операторе `_activation_cuda_...::gelu_forward`, доэкспорт отменён). Он оставлен честным GPU-экспериментом; папка `movement_classifier_onnx/` закреплена за `BERT-small ONNX` (proof of concept, Macro-F1 0.6501).
-- **ONNX-проверка `BERT-small`:** opset 17, размер `model.onnx` **115.2 МБ**; max $|\Delta p|$ PyTorch vs ONNX = **5.088e-07**, mean = 6.533e-08 (порог проверки 1e-4 — пройден); CPUExecutionProvider, 8 потоков; batch latency 17.97 мс/упражнение, single 48.01 мс.
+- **ONNX-проверка `BERT-small`:** opset 17, размер `model.onnx` **115.2 МиБ**; max $|\Delta p|$ PyTorch vs ONNX = **5.088e-07**, mean = 6.533e-08 (порог проверки 1e-4 — пройден); CPUExecutionProvider, 8 потоков; batch latency 17.97 мс/упражнение, single 48.01 мс.
 - **Обучение BERT-small на CPU:** Text-only — dev Macro-F1 по эпохам 0.3678 → 0.5822 → 0.6721 → 0.6917; Text+Meta — 0.4229 → 0.6013 → 0.6645 → 0.6843. Early stopping не сработал: модель осталась недообученной за 4 эпохи.
 
 ---
@@ -254,7 +254,7 @@ $$
 
 **Интерпретация:** few-shot не улучшает Macro-F1: калиброванные примеры смещают модель к более частым/«безопасным» меткам и повышают Micro-F1 и Subset Accuracy ценой recall редких классов (например, `rotation_spiral`: F1 0.6875 → 0.6000; `lunge_unilateral`: 0.9796 → 0.9200). Few-shot — не автоматическое улучшение, а изменение trade-off между частыми и редкими паттернами.
 
-![Сравнение локальных моделей и Colab-экспериментов](images/colab_vs_local_model_comparison.png)
+![Сравнение локальных моделей и Colab-экспериментов](https://raw.githubusercontent.com/wiki/Clepfeed/ai-fitness-platform/images/colab_vs_local_model_comparison.png)
 
 *Сопоставление локальных моделей и GPU-экспериментов Colab.*
 

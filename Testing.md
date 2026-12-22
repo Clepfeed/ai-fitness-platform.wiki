@@ -1,7 +1,7 @@
 # Тестирование и CI
 
-![Tests](https://img.shields.io/badge/автотесты-249%20(191%20%2B%2037%20%2B%2015%20%2B%206)-00B894?style=flat-square)
-![Coverage](https://img.shields.io/badge/покрытие-89%25%20backend%20·%2062%25%20frontend-0984E3?style=flat-square)
+![Tests](https://img.shields.io/badge/автотесты-255%20(194%20%2B%2040%20%2B%2015%20%2B%206)-00B894?style=flat-square)
+![Coverage](https://img.shields.io/badge/покрытие-90.8%25%20backend%20·%2063.3%25%20frontend-0984E3?style=flat-square)
 ![CI](https://img.shields.io/badge/CI-4%20workflow%20GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 > Полная картина проверки качества: что и как тестировалось на каждом этапе, все цифры из курсовых работ и итоговая пирамида тестов портфолио-релиза.
@@ -12,12 +12,12 @@
 
 | Набор | Тестов | Инструменты | Покрытие / охват |
 | --- | ---: | --- | --- |
-| **Backend** | **191** pytest-кейс | pytest, PostgreSQL, FastAPI TestClient | **89%** строк; CI-гейт **≥ 80%** |
-| **Frontend** | **37** Vitest-тестов | Vitest 5, jsdom, React Testing Library, user-event, coverage-v8 | **62%** строк; CI-гейт **≥ 60%** |
+| **Backend** | **194** pytest-кейса | pytest, PostgreSQL, FastAPI TestClient | **90.8%** строк (**88.3%** с ветвлениями); CI-гейт **≥ 80%** |
+| **Frontend** | **40** Vitest-тестов | Vitest 5, jsdom, React Testing Library, user-event, coverage-v8 | **63.3%** строк; CI-гейт **≥ 60%** |
 | **Research** | **15** pytest-тестов | pytest | Метрики, пороги, сборка текстов, инварианты сплитов |
-| **E2E** | **6** сценариев Playwright | Chromium в CI / Microsoft Edge на Windows | Auth, генератор, тренировка, guard профиля, админка |
+| **E2E** | **6** сценариев Playwright | Chromium в CI / Microsoft Edge на Windows | Auth, генератор, guest prompt, тренировка, guard профиля, админка |
 | **Целостность репозитория** | `check_repo.py` | Python-скрипт | Размеры и метки сплитов, JSON, ссылки docs, лимит файлов 50 МБ |
-| **Итого автотестов** | **249** | — | 191 + 37 + 15 + 6 |
+| **Итого автотестов** | **255** | — | 194 + 40 + 15 + 6 |
 
 ---
 
@@ -28,7 +28,7 @@
 | **2025 · Streamlit MVP** | Safety Layer, ранжирование k-NN, Template Engine | Функциональные сценарии | 2 918 → 1 617 → 1 269 упражнений; адаптация выдачи Beginner/Expert; 3-слотовый план на 60 минут |
 | **2026 · SaaS** | Панель администрирования и динамическая конфигурация | Сценарий через react-admin | Изменение веса `plyo` → немедленное влияние на выдачу без перезапуска; сравнительный анализ архитектур |
 | **2026 · Курсовая 4 курса (на момент сдачи)** | Сервисы и интеграция паттернов, задержки, классификатор, генератор | pytest + TestClient + PostgreSQL 17.10; live demo; симуляция | **13 pytest** (8 unit + 5 integration) — все пройдены за 4.79–5.37 с; live demo 7/8; 1 800 планов без нарушений безопасности |
-| **2026 · Портфолио-релиз (13.12.2026)** | Весь монорепозиторий: API, сервисы, фронтенд, research, E2E | pytest + Vitest + Playwright + GitHub Actions | **191 + 37 + 15 + 6**, покрытие 89% / 62%, 4 CI-workflow с гейтами |
+| **2026 · Портфолио-релиз (18.12.2026; тесты обновлены 21.12.2026)** | Весь монорепозиторий: API, сервисы, фронтенд, research, E2E | pytest + Vitest + Playwright + GitHub Actions | **194 + 40 + 15 + 6**, покрытие 90.8% строк backend (88.3% с ветвлениями) / 63.3% frontend, 4 CI-workflow с гейтами |
 
 ---
 
@@ -88,7 +88,9 @@
 
 ---
 
-## 4. Backend: 191 тест и покрытие 89%
+## 4. Backend: 194 теста и покрытие 90.8% строк (88.3% с ветвлениями)
+
+> После исправлений BUG-001/002/003 (21.12.2026) backend вырос со 191 до 194 тестов (добавлены проверки `DataBridge` и граничных сценариев генерации/истории тренировок), а frontend — с 37 до 40 (добавлен `adminRouting.test.ts` для hash-навигации react-admin).
 
 ```bash
 cd backend
@@ -132,7 +134,7 @@ python -m pytest -q --cov=app --cov-branch \
 
 ---
 
-## 5. Frontend: 37 тестов и покрытие 62%
+## 5. Frontend: 40 тестов и покрытие 63.3%
 
 ```bash
 cd frontend
@@ -152,9 +154,10 @@ pnpm build
 - `Header`: гость, пользователь, администратор, ошибка `/me`, выход;
 - вход и регистрация: успех, ошибки, загрузка, редирект;
 - генератор тренировок: form-data, чипы, генерация, отображение паттернов, cool-down, skip/оценка, ошибки API;
-- профиль: пустая история, 401, отсутствующие упражнения.
+- профиль: пустая история, 401, отсутствующие упражнения;
+- admin routing: преобразование legacy-путей `/admin/...` в hash-маршруты react-admin (`legacyAdminPathToHash`).
 
-**Файлы:** `src/app/page.test.tsx`, `login/page.test.tsx`, `profile/page.test.tsx`, `register/page.test.tsx`, `components/Header.test.tsx`, `components/admin/authProvider.test.ts`, `components/admin/dataProvider.test.ts`, `lib/api.test.ts`.
+**Файлы:** `src/app/page.test.tsx`, `login/page.test.tsx`, `profile/page.test.tsx`, `register/page.test.tsx`, `components/Header.test.tsx`, `components/admin/authProvider.test.ts`, `components/admin/dataProvider.test.ts`, `components/admin/adminRouting.test.ts`, `lib/api.test.ts`.
 
 CI требует **≥ 60%** покрытия строк; остальные метрики мягче, так как тонкие обёртки react-admin покрываются E2E-сценариями (в коммите `b05dd37` пороги по не-строчным метрикам ослаблены осознанно).
 
@@ -195,12 +198,13 @@ pnpm test
 - загружает 2 909 упражнений и паттерны движения;
 - создаёт тестового администратора `admin@example.com` / `admin-password` (фикстура, не production-секрет).
 
-**Сценарии (`e2e/tests/`):**
+**Сценарии (`e2e/tests/`, 6 тестов в 4 spec-файлах):**
 1. `smoke.spec.ts` — главная страница, форма тренировки, ссылки для гостя.
-2. `auth.spec.ts` — регистрация → вход → имя пользователя в Header.
-3. `workout.spec.ts` — генерация → паттерны движения → cool-down → skip → история.
-4. Guard профиля: гость перенаправляется на страницу входа.
-5. `admin.spec.ts` — администратор открывает каталог упражнений.
+2. `smoke.spec.ts` — гостю предлагается войти перед генерацией тренировки.
+3. `auth.spec.ts` — регистрация → вход → имя пользователя в Header.
+4. `auth.spec.ts` — guard профиля: гость перенаправляется на страницу входа.
+5. `workout.spec.ts` — генерация → паттерны движения → cool-down → skip → история.
+6. `admin.spec.ts` — администратор открывает каталог упражнений.
 
 Отладочные артефакты: `pnpm test:headed`; трассы и скриншоты — в `e2e/test-results/`.
 
